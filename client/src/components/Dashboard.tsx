@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
+import { AreaChart, Area, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
 
 // Mock health data
 const healthMetrics = {
@@ -130,7 +130,7 @@ export function Dashboard() {
 
       {/* Key Metrics */}
       <div className="grid md:grid-cols-4 gap-6 mb-8">
-        <Card>
+        <Card className="subtle-glass-card border border-border/40">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -151,7 +151,7 @@ export function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="subtle-glass-card border border-border/40">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -165,7 +165,7 @@ export function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="subtle-glass-card border border-border/40">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -179,7 +179,7 @@ export function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="subtle-glass-card border border-border/40">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -212,13 +212,19 @@ export function Dashboard() {
               </CardHeader>
               <CardContent>
                 <ResponsiveContainer width="100%" height={300}>
-                  <LineChart data={chartData}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="date" />
-                    <YAxis />
-                    <Tooltip />
-                    <Line type="monotone" dataKey="score" stroke="hsl(var(--primary))" strokeWidth={2} />
-                  </LineChart>
+                  <AreaChart data={chartData}>
+                    <defs>
+                      <linearGradient id="scoreGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.15}/>
+                        <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="currentColor" className="opacity-10" />
+                    <XAxis dataKey="date" stroke="currentColor" className="opacity-70 text-xs" />
+                    <YAxis stroke="currentColor" className="opacity-70 text-xs" />
+                    <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border) / 0.4)', borderRadius: '8px' }} />
+                    <Area type="monotone" dataKey="score" stroke="hsl(var(--primary))" strokeWidth={2.5} fill="url(#scoreGrad)" />
+                  </AreaChart>
                 </ResponsiveContainer>
               </CardContent>
             </Card>
@@ -260,11 +266,11 @@ export function Dashboard() {
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={symptomData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="name" />
-                  <YAxis />
-                  <Tooltip />
-                  <Bar dataKey="count" fill="hsl(var(--chart-2))" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="currentColor" className="opacity-10" />
+                  <XAxis dataKey="name" stroke="currentColor" className="opacity-70 text-xs" />
+                  <YAxis stroke="currentColor" className="opacity-70 text-xs" />
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border) / 0.4)', borderRadius: '8px' }} />
+                  <Bar dataKey="count" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} barSize={40} />
                 </BarChart>
               </ResponsiveContainer>
             </CardContent>
@@ -280,12 +286,12 @@ export function Dashboard() {
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={chartData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="date" />
-                  <YAxis />
-                  <Tooltip />
-                  <Line type="monotone" dataKey="score" stroke="hsl(var(--primary))" name="Health Score" />
-                  <Line type="monotone" dataKey="mood" stroke="hsl(var(--chart-1))" name="Mood (1-10)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="currentColor" className="opacity-10" />
+                  <XAxis dataKey="date" stroke="currentColor" className="opacity-70 text-xs" />
+                  <YAxis stroke="currentColor" className="opacity-70 text-xs" />
+                  <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border) / 0.4)', borderRadius: '8px' }} />
+                  <Line type="monotone" dataKey="score" stroke="hsl(var(--primary))" strokeWidth={2.5} name="Health Score" dot={{ r: 4 }} activeDot={{ r: 6 }} />
+                  <Line type="monotone" dataKey="mood" stroke="hsl(var(--chart-1))" strokeWidth={2.5} name="Mood (1-10)" dot={{ r: 4 }} activeDot={{ r: 6 }} />
                 </LineChart>
               </ResponsiveContainer>
             </CardContent>

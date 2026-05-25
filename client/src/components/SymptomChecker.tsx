@@ -133,9 +133,9 @@ export function SymptomChecker() {
 
   const getSeverityColor = (severity?: string) => {
     switch (severity) {
-      case "low": return "border-health-success bg-green-50 dark:bg-green-950/20";
-      case "medium": return "border-health-warning bg-yellow-50 dark:bg-yellow-950/20";
-      case "high": return "border-health-critical bg-red-50 dark:bg-red-950/20";
+      case "low": return "border-l-4 border-l-health-success bg-green-50/50 dark:bg-green-950/10 border-t-0 border-r-0 border-b-0";
+      case "medium": return "border-l-4 border-l-health-warning bg-yellow-50/50 dark:bg-yellow-950/10 border-t-0 border-r-0 border-b-0";
+      case "high": return "border-l-4 border-l-health-critical bg-red-50/50 dark:bg-red-950/10 border-t-0 border-r-0 border-b-0";
       default: return "";
     }
   };
@@ -187,7 +187,7 @@ export function SymptomChecker() {
                     variant="outline"
                     size="sm"
                     onClick={() => handleQuickSymptom(symptom)}
-                    className="text-xs hover-elevate"
+                    className="text-xs rounded-full border border-border/50 hover:bg-primary/5 hover:text-primary hover:border-primary/30 transition-all duration-200"
                     data-testid={`quick-symptom-${index}`}
                   >
                     {symptom}
@@ -205,9 +205,8 @@ export function SymptomChecker() {
           </Alert>
         </div>
 
-        {/* Chat Interface */}
         <div className="lg:col-span-2">
-          <Card className="h-[600px] flex flex-col">
+          <Card className="h-[600px] flex flex-col subtle-glass-card border border-border/40">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Bot className="h-5 w-5 text-primary" />
@@ -236,10 +235,10 @@ export function SymptomChecker() {
                           {message.type === "user" ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
                         </div>
                         
-                        <div className={`rounded-lg p-3 ${
+                        <div className={`p-3 ${
                           message.type === "user"
-                            ? "bg-primary text-primary-foreground ml-auto"
-                            : `bg-muted ${message.severity ? getSeverityColor(message.severity) : ""}`
+                            ? "bg-gradient-to-br from-primary to-blue-600 text-white rounded-2xl rounded-tr-none shadow-sm ml-auto"
+                            : `bg-muted/80 border border-border/50 rounded-2xl rounded-tl-none ${message.severity ? getSeverityColor(message.severity) : ""}`
                         }`}>
                           <div className="flex items-start gap-2">
                             <div className="flex-1">

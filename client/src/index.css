@@ -49,7 +49,7 @@
   --chart-4: 200 85% 50%;
   --chart-5: 15 85% 60%;
 
-  --font-sans: Open Sans, sans-serif;
+  --font-sans: Inter, Poppins, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem; /* 8px */
@@ -269,5 +269,20 @@
   .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
+  }
+
+  /* Subtle glassmorphism helper classes */
+  .subtle-glass-card {
+    background-color: hsl(var(--card) / 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid hsl(var(--border) / 0.4);
+  }
+
+  .subtle-glass-nav {
+    background-color: hsl(var(--background) / 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid hsl(var(--border) / 0.5);
   }
 }

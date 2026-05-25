@@ -82,10 +82,10 @@ export function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-health-success/5" />
         </div>
         <div className="container mx-auto max-w-4xl relative z-10">
-          <Badge variant="secondary" className="mb-4 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+          <Badge variant="secondary" className="mb-4 bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20 transition-colors uppercase tracking-wider text-xs px-3 py-1 font-semibold rounded-full">
             AI-Powered Healthcare Platform
           </Badge>
-          <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 animate-in slide-in-from-bottom-4 duration-1000">
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-primary to-[#0f766e] bg-clip-text text-transparent mb-6 animate-in slide-in-from-bottom-4 duration-1000">
             {t("home.title")}
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground mb-4 animate-in slide-in-from-bottom-4 duration-1000 delay-200">
@@ -97,13 +97,13 @@ export function HomePage() {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-in slide-in-from-bottom-4 duration-1000 delay-500">
             <Link href="/symptom-checker">
-              <Button size="lg" className="w-full sm:w-auto hover:scale-105 transition-transform duration-200 shadow-lg" data-testid="button-get-started">
+              <Button size="lg" className="w-full sm:w-auto transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 shadow-sm" data-testid="button-get-started">
                 Get Started
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
             <Link href="/emergency">
-              <Button variant="destructive" size="lg" className="w-full sm:w-auto bg-health-emergency hover:scale-105 transition-transform duration-200 shadow-lg" data-testid="button-emergency-access">
+              <Button variant="destructive" size="lg" className="w-full sm:w-auto bg-health-emergency hover:bg-health-emergency/95 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 shadow-sm" data-testid="button-emergency-access">
                 <AlertTriangle className="mr-2 h-4 w-4" />
                 Emergency Access
               </Button>
@@ -160,14 +160,14 @@ export function HomePage() {
               const Icon = feature.icon;
               
               return (
-                <Link key={index} href={feature.href}>
-                  <Card className="h-full hover-elevate cursor-pointer transition-all duration-300 group hover:shadow-xl border-0 bg-gradient-to-br from-card to-card/50 backdrop-blur-sm" data-testid={`feature-card-${index}`}>
+                 <Link key={index} href={feature.href}>
+                  <Card className="h-full cursor-pointer subtle-glass-card hover:-translate-y-1 hover:shadow-md hover:border-border/80 transition-all duration-300 group" data-testid={`feature-card-${index}`}>
                     <CardHeader>
                       <div className="flex items-center justify-between mb-2">
-                        <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${feature.color} group-hover:scale-110 transition-transform duration-300`}>
+                        <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${feature.color} group-hover:scale-105 transition-all duration-300`}>
                           <Icon className="h-6 w-6" />
                         </div>
-                        <Badge variant="secondary" className="text-xs group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                        <Badge variant="secondary" className="text-xs group-hover:bg-primary/20 group-hover:text-primary transition-colors">
                           {feature.badge}
                         </Badge>
                       </div>
@@ -181,7 +181,7 @@ export function HomePage() {
                     <CardContent>
                       <div className="flex items-center text-sm text-primary font-medium group-hover:text-primary/80 transition-colors duration-300">
                         Learn more
-                        <ArrowRight className="ml-1 h-4 w-4 group-hover:translate-x-2 transition-transform duration-300" />
+                        <ArrowRight className="ml-1 h-4 w-4 group-hover:translate-x-1.5 transition-transform duration-300" />
                       </div>
                     </CardContent>
                   </Card>

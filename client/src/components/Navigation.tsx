@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Moon, Sun, Monitor, Menu, Heart, Stethoscope, MapPin, BarChart3, FileText, AlertTriangle, Sparkles, Globe } from "lucide-react";
+import { Moon, Sun, Monitor, Menu, Heart, Stethoscope, MapPin, BarChart3, FileText, AlertTriangle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
@@ -24,7 +24,7 @@ const navItems = [
 export function Navigation() {
   const [location] = useLocation();
   const { theme, setTheme } = useTheme();
-  const { language, setLanguage, t } = useLanguage();
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
 
   const ThemeIcon = theme === "dark" ? Sun : theme === "light" ? Moon : Monitor;
@@ -36,9 +36,10 @@ export function Navigation() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
-      <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between">
+    <div className="sticky top-3 z-50 w-full px-4">
+      <header className="subtle-glass-nav max-w-6xl mx-auto rounded-full shadow-sm transition-all duration-300">
+        <div className="container mx-auto px-4">
+          <div className="flex h-14 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 hover-elevate rounded-lg px-3 py-2 transition-all duration-200 group">
             <div className="relative">
@@ -58,19 +59,16 @@ export function Navigation() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`group relative flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover-elevate ${
+                  className={`group relative flex items-center space-x-2 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 hover-elevate ${
                     isActive 
-                      ? "bg-primary text-primary-foreground shadow-md" 
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                      ? "bg-primary/10 text-primary" 
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
                   }`}
                   data-testid={`nav-${item.href.slice(1) || "home"}`}
                 >
                   <Icon className={`h-4 w-4 transition-transform duration-200 ${isActive ? '' : 'group-hover:scale-110'}`} />
                   <span className="relative">
                     {t(item.key)}
-                    {isActive && (
-                      <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary-foreground rounded-full" />
-                    )}
                   </span>
                 </Link>
               );
@@ -84,37 +82,14 @@ export function Navigation() {
               <Button
                 variant="destructive"
                 size="sm"
-                className="bg-health-emergency hover:bg-health-emergency/90 text-white font-bold animate-pulse hover:animate-none hover:shadow-lg transition-all duration-200 hover:scale-105"
+                className="bg-health-emergency hover:bg-health-emergency/95 text-white font-semibold rounded-full shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0"
               >
                 <AlertTriangle className="h-4 w-4 mr-2" />
                 {t("nav.emergency")}
               </Button>
             </Link>
 
-            {/* Language Selector Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="hover-elevate relative group"
-                  data-testid="button-language-toggle"
-                >
-                  <Globe className="h-5 w-5 group-hover:scale-105 transition-transform duration-200" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => setLanguage("en")} className={language === "en" ? "bg-accent font-semibold" : ""}>
-                  English
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setLanguage("hi")} className={language === "hi" ? "bg-accent font-semibold" : ""}>
-                  हिन्दी (Hindi)
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setLanguage("ta")} className={language === "ta" ? "bg-accent font-semibold" : ""}>
-                  தமிழ் (Tamil)
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+
 
             {/* Theme Toggle */}
             <Button
@@ -151,7 +126,7 @@ export function Navigation() {
                         onClick={() => setIsOpen(false)}
                         className={`flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 hover-elevate ${
                           isActive 
-                            ? "bg-primary text-primary-foreground shadow-md" 
+                            ? "bg-primary/10 text-primary" 
                             : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                         }`}
                         data-testid={`mobile-nav-${item.href.slice(1) || "home"}`}
@@ -168,5 +143,6 @@ export function Navigation() {
         </div>
       </div>
     </header>
+  </div>
   );
 }
